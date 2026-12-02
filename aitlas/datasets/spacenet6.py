@@ -292,7 +292,7 @@ class SpaceNet6Dataset(BaseDataset):
             names=["strip", "direction"],
             header=None,
         )
-        df_fold = pd.DataFrame(columns=["ImageId", "sar", "segm", "rotation", "x", "y", "fold"])
+        fold_rows = []
         l_edge = 591640
         r_edge = 596160
         orientations["sum_y"] = 0.0
@@ -316,7 +316,7 @@ class SpaceNet6Dataset(BaseDataset):
             segmentation_path = os.path.join(
                 self.config.segmentation_directory, os.path.basename(sar_path)
             )
-            df_fold = df_fold.append(
+            fold_rows.append(
                 {
                     "ImageId": image_id,
                     "sar": sar_path,
@@ -325,9 +325,11 @@ class SpaceNet6Dataset(BaseDataset):
                     "x": tr0,
                     "y": tr3,
                     "fold": fold_no,
-                },
-                ignore_index=True,
+                }
             )
+        df_fold = pd.DataFrame(
+            fold_rows, columns=["ImageId", "sar", "segm", "rotation", "x", "y", "fold"]
+        )
         df_fold.to_csv(os.path.join(self.config.folds_dir, "folds.csv"), index=False)
         for i in range(self.config.num_folds):
             img_ids = df_fold[df_fold["fold"] == i]["ImageId"].values
