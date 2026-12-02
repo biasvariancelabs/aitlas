@@ -333,7 +333,9 @@ class BreizhCropsDataset(CropsDataset):
         total_row = parcel_count.sum(axis=0)
         total_row["Region NUTS-3"] = "Total"
 
-        parcel_count = parcel_count.append(total_row, ignore_index=True)
+        parcel_count = pd.concat(
+            [parcel_count, total_row.to_frame().T], ignore_index=True
+        ).infer_objects()
         return parcel_count
 
     def data_distribution_barchart(self):
