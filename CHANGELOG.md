@@ -1,3 +1,16 @@
+# v2.0.3
+
+## Fixes
+- **pandas 2 compatibility:** `SpaceNet6Dataset.prepare` and the `parcel_distribution_table` of `CropsDataset` and `BreizhCropsDataset` used `DataFrame.append`, which pandas 2.0 removed, so they failed with an `AttributeError` ([#30](https://github.com/biasvariancelabs/aitlas/pull/30)).
+- **Early stopping on a plateau:** a validation loss equal to the best loss, or an improvement of exactly `min_delta`, did not count towards the patience, so training on a plateau never stopped early ([#31](https://github.com/biasvariancelabs/aitlas/pull/31)).
+- **Early stopping between runs:** `fit()` kept the early stopping state of the previous run, so a second run, such as the next parameter set in `OptimizeTask`, could stop after its first validated epoch. Resuming from a checkpoint saved after early stopping fired also stopped again at once ([#32](https://github.com/biasvariancelabs/aitlas/pull/32)).
+
+## Other changes
+- Added tests for the fixes above, and removed `tests/test_dataset.py`, which tested the removed `SplitableDataset`.
+- Thanks to furqan-khan07 and chenyangsu for #30 and #31.
+
+**Full Changelog**: https://github.com/biasvariancelabs/aitlas/compare/v2.0.2...v2.0.3
+
 # v2.0.2
 
 ## Fixes
