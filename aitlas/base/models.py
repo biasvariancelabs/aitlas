@@ -46,6 +46,12 @@ class EarlyStopping:
         self.best_loss = None
         self.early_stop = False
 
+    def reset(self):
+        """Forget the state of a previous training run, keeping patience and min_delta."""
+        self.counter = 0
+        self.best_loss = None
+        self.early_stop = False
+
     def __call__(self, val_loss):
         # Immediate termination on NaN
         if np.isnan(val_loss):
@@ -195,6 +201,10 @@ class BaseModel(nn.Module, Configurable):
         best_loss = None
         best_epoch = None
         best_model = None
+
+        # start every run with a fresh early stopping state, so that a previous run (for example
+        # another parameter set in OptimizeTask) cannot stop this one; resuming restores it below
+        self.early_stopping.reset()
 
         # load the model if needs to resume training
         if resume_model:
@@ -812,11 +822,12 @@ class BaseModel(nn.Module, Configurable):
             if "early_stopping" in checkpoint:
                 es_state = checkpoint["early_stopping"]
                 self.early_stopping.best_loss = es_state.get("best_loss", None)
-                self.early_stopping.early_stop = es_state.get("early_stop", False)
-                # Reset counter if early stopping was triggered, otherwise restore it
+                # Resumed training continues: if early stopping ended the previous run, clear
+                # it and count patience again from zero; otherwise restore the counter
+                self.early_stopping.early_stop = False
                 if es_state.get("early_stop", False):
                     self.early_stopping.counter = 0
-                    logging.info("Early stopping was triggered in previous run - resetting counter")
+                    logging.info("Early stopping was triggered in previous run - resetting it")
                 else:
                     self.early_stopping.counter = es_state.get("counter", 0)
 
