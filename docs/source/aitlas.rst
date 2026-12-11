@@ -13,7 +13,6 @@ Subpackages
    :maxdepth: 4
 
    aitlas.base
-   aitlas.clustering
    aitlas.datasets
    aitlas.metrics
    aitlas.models

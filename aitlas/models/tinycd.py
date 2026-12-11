@@ -212,10 +212,11 @@ class TinyCDModel(nn.Module):
         # Original: self._classify = PixelwiseLinear([32, 16, 8], [16, 8, 1], Sigmoid())
         # Adaptation for AiTLAS:
         # 1. Allow variable num_classes.
-        # 2. If num_classes == 1, use Sigmoid (Binary CD with BCELoss).
-        # 3. If num_classes > 1, use Identity (Multiclass CD with CrossEntropyLoss), or specific config.
+        # 2. Output logits for any num_classes (the framework applies sigmoid or softmax).
 
-        last_act = nn.Sigmoid() if num_classes == 1 else None
+        # No final activation: the model returns logits and the framework applies sigmoid or
+        # softmax in get_predicted. A Sigmoid here would apply it twice.
+        last_act = None
 
         # NOTE: The original output dimension logic was specifically 1 channel.
         # We adjust the final layer to output `num_classes`.

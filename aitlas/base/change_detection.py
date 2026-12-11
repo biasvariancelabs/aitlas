@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import segmentation_models_pytorch as smp
 import torch
+import torch.nn.functional as F
 from torch import nn, optim
 from tqdm import tqdm
 
@@ -59,6 +60,7 @@ class BaseChangeDetection(BaseModel):
 
     def __init__(self, config):
         super().__init__(config)
+        self.mode = self.config.mode
         self.running_metrics = SegmentationRunningScore(self.num_classes, self.device)
 
         # Training precision. float16 autocast can overflow in some change detection models
@@ -282,9 +284,21 @@ class BaseChangeDetection(BaseModel):
         return fig
 
     def get_predicted(self, outputs, threshold=None):
-        """Get predicted classes from the model outputs."""
-        predicted_probs = torch.sigmoid(outputs)
-        predicted = (predicted_probs >= (threshold if threshold else self.config.threshold)).long()
+        """Get predicted classes from the model outputs.
+
+        In multiclass mode every pixel gets exactly one class (softmax, argmax, one-hot).
+        In binary and multilabel mode each channel is thresholded on its own.
+        """
+        if self.mode in ("binary", "multilabel"):
+            predicted_probs = torch.sigmoid(outputs)
+            predicted = (
+                predicted_probs
+                >= (threshold if threshold is not None else self.config.threshold)
+            ).long()
+        else:  # multiclass
+            predicted_probs = torch.softmax(outputs, dim=1)
+            predicted = torch.argmax(predicted_probs, dim=1)
+            predicted = F.one_hot(predicted, num_classes=outputs.shape[1]).permute(0, 3, 1, 2)
         return predicted_probs, predicted
 
     def load_optimizer(self):
@@ -293,7 +307,7 @@ class BaseChangeDetection(BaseModel):
 
     def load_criterion(self):
         """Load the loss function"""
-        return CombinedFocalDiceLoss()
+        return CombinedFocalDiceLoss(mode=self.mode)
 
     def load_lr_scheduler(self, optimizer):
         """Load the learning rate scheduler"""

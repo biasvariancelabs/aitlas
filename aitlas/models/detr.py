@@ -871,8 +871,8 @@ class DETR(BaseObjectDetection):
     """
     Implementation of DETR: End-to-End Object Detection with Transformers
     Based on: https://github.com/facebookresearch/detr
-    Original paper: https://arxiv.org/abs/1911.09070
-    DOI: 10.48550/arXiv.1911.09070
+    Original paper: https://arxiv.org/abs/2005.12872
+    DOI: 10.48550/arXiv.2005.12872
     """
 
     def __init__(self, config):

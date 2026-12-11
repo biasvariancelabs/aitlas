@@ -233,21 +233,6 @@ class OmniScaleCNNSchema(BaseClassifierSchema):
     )
 
 
-class UnsupervisedDeepMulticlassClassifierSchema(BaseModelSchema):
-    learning_rate = fields.Float(
-        load_default=0.05, metadata={"description": "Learning rate used in training."}
-    )
-    weight_decay = fields.Float(
-        load_default=-5, metadata={"description": "Weight decay for optimizer."}
-    )
-    number_of_clusters = fields.Integer(
-        load_default=100, metadata={"description": "Number of clusters to use during traning."}
-    )
-    sobel = fields.Boolean(
-        load_default=False, metadata={"description": "Whether to turn on on sobel filtering."}
-    )
-
-
 class UNetEfficientNetModelSchema(BaseSegmentationClassifierSchema):
     net = fields.String(
         required=True,

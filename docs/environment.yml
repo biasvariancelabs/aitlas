@@ -32,7 +32,6 @@ dependencies:
     - scikit-image>=0.18.1
     - scikit-multilearn>=0.2.0
     - pytorch-ignite>=0.4.6
-    - faiss-cpu>=1.7.1
     - timm>=0.4.12
     - segmentation-models-pytorch>=0.2.0
     - torchmetrics>=0.10.2
