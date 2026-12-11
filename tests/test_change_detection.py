@@ -21,6 +21,8 @@ class DummyChangeDetection(BaseChangeDetection):
 
         self.config = C()
         self.config.threshold = 0.5
+        self.config.mode = "multiclass"
+        self.mode = self.config.mode
         self.learning_rate = 1e-3
 
         # Attributes used in tests
@@ -78,13 +80,36 @@ def test_forward(dummy_model):
     assert outputs.shape == (2, dummy_model.num_classes, 32, 32)
 
 
-def test_get_predicted(dummy_model):
+def test_get_predicted():
+    # Multiclass (default): exactly one class per pixel, the one with the highest logit
+    model = DummyChangeDetection()
     outputs = torch.randn(2, 2, 32, 32)  # logits
-    probs, preds = dummy_model.get_predicted(outputs)
+    probs, preds = model.get_predicted(outputs)
     assert probs.shape == preds.shape
     assert preds.dtype == torch.long
-    # Check thresholding works
+    assert (preds.sum(dim=1) == 1).all()
+    assert (preds.argmax(dim=1) == outputs.argmax(dim=1)).all()
+
+
+def test_get_predicted_binary():
+    # Binary: each channel is thresholded on its own
+    model = DummyChangeDetection()
+    model.mode = "binary"
+    outputs = torch.randn(2, 1, 32, 32)  # logits
+    probs, preds = model.get_predicted(outputs)
+    assert probs.shape == preds.shape
+    assert preds.dtype == torch.long
     assert ((probs >= 0.5).long() == preds).all()
+    # A threshold of 0.0 is used, not replaced by the configured threshold
+    _, preds = model.get_predicted(outputs, threshold=0.0)
+    assert (preds == 1).all()
+
+
+def test_load_criterion_follows_mode():
+    model = DummyChangeDetection()
+    assert model.load_criterion().focal_loss.mode == "multiclass"
+    model.mode = "binary"
+    assert model.load_criterion().focal_loss.mode == "binary"
 
 
 def test_predict_output_per_batch(dummy_model):
@@ -109,7 +134,7 @@ def test_evaluate_model_binarises_soft_labels():
     # One-hot labels as produced by resizing a mask: border pixels have values between 0 and 1
     change = torch.tensor([[1.0, 0.6], [0.4, 0.0]])
     labels = torch.stack([1 - change, change])  # channels: no change, change
-    # Logits whose prediction (sigmoid >= 0.5) follows the 0.5 rule exactly
+    # Logits whose prediction (argmax over the channels) follows the 0.5 rule exactly
     logits = torch.where(labels >= 0.5, 10.0, -10.0)
     dataloader = DataLoader([((logits, torch.zeros_like(logits)), labels)], batch_size=1)
 
