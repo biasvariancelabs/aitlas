@@ -84,8 +84,6 @@ einops==0.8.2
     # via aitlas (pyproject.toml)
 eo-learn==1.5.7
     # via aitlas (pyproject.toml)
-faiss-cpu==1.14.3
-    # via aitlas (pyproject.toml)
 filelock==3.29.5
     # via
     #   diffusers
@@ -224,7 +222,6 @@ numpy==2.5.0
     #   contourpy
     #   diffusers
     #   eo-learn
-    #   faiss-cpu
     #   fvcore
     #   geopandas
     #   h5py
@@ -296,7 +293,6 @@ opencv-python-headless==5.0.0.93
 packaging==26.2
     # via
     #   aitlas (pyproject.toml)
-    #   faiss-cpu
     #   geopandas
     #   huggingface-hub
     #   lazy-loader

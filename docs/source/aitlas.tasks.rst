@@ -19,5 +19,4 @@ Submodules
    aitlas.tasks.schemas
    aitlas.tasks.split
    aitlas.tasks.train
-   aitlas.tasks.unsupervised_pre_training
    aitlas.tasks.visualize

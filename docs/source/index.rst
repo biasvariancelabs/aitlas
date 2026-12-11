@@ -27,7 +27,6 @@
    Metrics <aitlas.metrics>
    Visualizations <aitlas.visualizations>
    Utils <aitlas.utils>
-   Clustering <aitlas.clustering>
    Run <aitlas.run>
 
 Indices
