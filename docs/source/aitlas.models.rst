@@ -106,7 +106,6 @@ Submodules
    aitlas.models.unet
    aitlas.models.unet_change_detection
    aitlas.models.unet_plusplus
-   aitlas.models.unsupervised
    aitlas.models.upernet
    aitlas.models.vgg
    aitlas.models.vision_transformer
