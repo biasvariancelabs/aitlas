@@ -1,3 +1,22 @@
+# v2.0.4
+
+## Fixes
+- **Change detection mode:** change detection models ignored the configured `mode`. They always trained with the binary loss and thresholded each output channel on its own, so in multiclass mode, the default, a pixel could get no class or several. The loss and the predictions now follow `mode`: softmax and argmax in multiclass mode, a threshold per channel in binary and multilabel mode. A model with `num_classes` 1 needs `"mode": "binary"`. Scores change for change detection models ([#34](https://github.com/biasvariancelabs/aitlas/pull/34)).
+- **TinyCD:** with `num_classes` 1, the model applied a sigmoid to its output and AiTLAS applied another one, so with the default threshold of 0.5 every pixel was predicted as change. The model now returns logits ([#34](https://github.com/biasvariancelabs/aitlas/pull/34)).
+- **Prediction threshold:** a `threshold` of 0 passed to `get_predicted` of a change detection model was replaced by the configured threshold. It is now used ([#34](https://github.com/biasvariancelabs/aitlas/pull/34)).
+
+## Removed
+- `aitlas.clustering` (k-means and PIC) and the `faiss-cpu` dependency. None of it worked with `faiss-cpu`: k-means failed, PIC needs the GPU version of faiss, and `cluster_assign` failed with an `IndexError`.
+- `UnsupervisedDeepMulticlassClassifier` (DeepCluster) and `configs/eurosat/train_and_evaluate_unsupervised.json`. The model was not exported from `aitlas.models` and failed in its first epoch.
+- `aitlas.tasks.unsupervised_pre_training`, an empty placeholder.
+
+## Other changes
+- The DETR docstring now cites the DETR paper instead of EfficientDet.
+- The example links in the README and the documentation now point to `master` instead of an old branch.
+- Added tests for the change detection fixes.
+
+**Full Changelog**: https://github.com/biasvariancelabs/aitlas/compare/v2.0.3...v2.0.4
+
 # v2.0.3
 
 ## Fixes
