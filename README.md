@@ -58,11 +58,11 @@ The AiTLAS toolbox (Artificial Intelligence Toolbox for Earth Observation) inclu
 ### **v2.0.0**
 
 AiTLAS examples:
-- Multiclass classification with Galileo foundation model: https://github.com/biasvariancelabs/aitlas/blob/aitlas-uv-migration/examples/multiclass_classification_example_galileo_brazildam.ipynb
-- Multilabel classification with Copernicus-FM foundation model: https://github.com/biasvariancelabs/aitlas/blob/aitlas-uv-migration/examples/multilabel_classification_example_copernicusfm_dlrsd_multilabel.ipynb
-- Semantic segmentation with TerraMind foundation model: https://github.com/biasvariancelabs/aitlas/blob/aitlas-uv-migration/examples/semantic_segmentation_example_terramind_dlrsd.ipynb
-- Feature extraction with TerraMind foundation model: https://github.com/biasvariancelabs/aitlas/blob/aitlas-uv-migration/examples/feature_extraction_example_terramind_dlrsd.ipynb
-- Change detection with U-Net SiamConc: https://github.com/biasvariancelabs/aitlas/blob/aitlas-uv-migration/examples/change_detection_example_california_flood.ipynb
+- Multiclass classification with Galileo foundation model: https://github.com/biasvariancelabs/aitlas/blob/master/examples/multiclass_classification_example_galileo_brazildam.ipynb
+- Multilabel classification with Copernicus-FM foundation model: https://github.com/biasvariancelabs/aitlas/blob/master/examples/multilabel_classification_example_copernicusfm_dlrsd_multilabel.ipynb
+- Semantic segmentation with TerraMind foundation model: https://github.com/biasvariancelabs/aitlas/blob/master/examples/semantic_segmentation_example_terramind_dlrsd.ipynb
+- Feature extraction with TerraMind foundation model: https://github.com/biasvariancelabs/aitlas/blob/master/examples/feature_extraction_example_terramind_dlrsd.ipynb
+- Change detection with U-Net SiamConc: https://github.com/biasvariancelabs/aitlas/blob/master/examples/change_detection_example_california_flood.ipynb
 
 ### **v1.0.0**
 
