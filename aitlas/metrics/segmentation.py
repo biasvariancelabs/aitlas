@@ -296,7 +296,7 @@ class CompositeMetric(BaseMetric):
             )
         if sum(weights) != 1:
             raise ValueError(f"the sum of weights ({sum(weights)}) must be equal to one")
-        self.zipped = zip(weights, metrics)
+        self.zipped = list(zip(weights, metrics))
 
     def calculate(self, y_true, y_pred):
         """
