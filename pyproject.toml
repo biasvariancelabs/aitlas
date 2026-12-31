@@ -45,6 +45,8 @@ dependencies = [
     "packaging>=24.0",
     "pandas>=2.2.0",
     "pillow>=11.0.0",
+    # needed by torchmetrics' MeanAveragePrecision, which every object detection model creates
+    "pycocotools>=2.0.10",
     "pyproj>=3.7.0",
     "pytorch-ignite>=0.5.0",
     "pytorch-lightning>=2.5.0",

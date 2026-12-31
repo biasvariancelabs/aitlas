@@ -230,6 +230,7 @@ numpy==2.5.0
     #   matplotlib
     #   opencv-python-headless
     #   pandas
+    #   pycocotools
     #   rasterio
     #   scikit-image
     #   scikit-learn
@@ -330,6 +331,8 @@ propcache==0.5.2
     #   yarl
 protobuf==7.35.1
     # via tensorboard
+pycocotools==2.0.11
+    # via aitlas (pyproject.toml)
 pydantic==2.13.4
     # via albumentations
 pydantic-core==2.46.4
